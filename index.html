@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Session on Engineering Education | iPURSE 2026</title>
+  <meta name="description" content="Special Session on Engineering Education at the Peradeniya University International Research Symposium and Exposition 2026">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --dark: #0a0d1a;
+      --dark2: #111427;
+      --dark3: #181c2e;
+      --text: #f0ede6;
+      --text-muted: #9a97a0;
+      --border: rgba(201,168,76,0.25);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,13,26,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700; font-size: 15px;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--text); font-weight: 400; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--dark);
+      padding: 8px 18px; border-radius: 4px;
+      font-size: 13px; font-weight: 600;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0a0d1a 0%, #111830 50%, #0a0d1a 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.07) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(40,80,180,0.08) 0%, transparent 50%);
+    }
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 28px;
+      position: relative;
+    }
+    .hero-tag::before {
+      content: ''; display: inline-block;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); margin-right: 8px;
+      vertical-align: middle;
+    }
+    h1.hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 900; line-height: 1.1;
+      color: #f5f0e8; margin-bottom: 16px;
+      position: relative;
+    }
+    h1.hero-title span { color: var(--gold); }
+    .hero-subtitle {
+      font-size: 15px; color: var(--text-muted);
+      max-width: 560px; margin: 0 auto 12px;
+      position: relative;
+    }
+    .hero-theme {
+      font-size: 13px; color: var(--gold);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 40px; position: relative;
+      font-style: italic;
+    }
+    .hero-badges {
+      display: flex; gap: 16px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 44px;
+      position: relative;
+    }
+    .badge {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 12px 20px;
+      font-size: 13px;
+    }
+    .badge strong { display: block; color: var(--gold); font-size: 15px; margin-bottom: 2px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      padding: 13px 28px; border-radius: 5px;
+      font-weight: 700; font-size: 14px; text-decoration: none;
+      letter-spacing: 0.04em; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--gold);
+      padding: 13px 28px; border-radius: 5px;
+      font-size: 14px; text-decoration: none;
+      letter-spacing: 0.04em; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.08); }
+
+    /* COUNTDOWN */
+    .countdown-wrap {
+      display: flex; gap: 20px; justify-content: center;
+      margin-top: 48px; position: relative;
+    }
+    .countdown-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 24px;
+      text-align: center; min-width: 72px;
+    }
+    .countdown-num { font-size: 32px; font-weight: 700; color: var(--gold); line-height: 1; }
+    .countdown-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 4px; }
+
+    /* SECTIONS */
+    section { padding: 90px 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+      color: var(--gold); margin-bottom: 10px; font-weight: 600;
+    }
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700; color: #f5f0e8;
+      margin-bottom: 16px; line-height: 1.2;
+    }
+    .section-divider {
+      width: 60px; height: 2px;
+      background: var(--gold); margin-bottom: 40px;
+      opacity: 0.6;
+    }
+
+    /* ABOUT */
+    #about { background: var(--dark2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .about-text p { font-size: 15px; color: #c8c4ba; line-height: 1.75; margin-bottom: 18px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-cards { display: flex; flex-direction: column; gap: 14px; }
+    .about-card {
+      background: rgba(201,168,76,0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 22px;
+    }
+    .about-card .ac-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 6px; }
+    .about-card .ac-value { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.4; }
+    .about-card .ac-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    /* DATES */
+    #dates { background: var(--dark); }
+    .dates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .date-card {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 24px 26px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .date-card:hover { border-color: var(--border); }
+    .date-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px; font-weight: 700;
+      color: var(--gold); opacity: 0.4;
+      line-height: 1; min-width: 36px;
+    }
+    .date-info .di-event { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .date-info .di-date { font-size: 20px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+    .date-info .di-desc { font-size: 12px; color: var(--text-muted); }
+
+    /* THEMES */
+    #themes { background: var(--dark2); }
+    .themes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .theme-card {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 22px 20px;
+      transition: background 0.2s;
+    }
+    .theme-card:hover { background: rgba(201,168,76,0.05); }
+    .theme-card .tc-num { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .theme-card .tc-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.3; }
+    .theme-card .tc-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* SUBMISSION */
+    #submission { background: var(--dark); }
+    .submission-box {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 48px;
+      text-align: center; max-width: 700px; margin: 0 auto;
+    }
+    .submission-box p { font-size: 15px; color: #c8c4ba; margin-bottom: 28px; line-height: 1.7; }
+    .submission-box .cmt-link {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 24px;
+      font-size: 13px; color: var(--gold);
+      font-family: monospace; letter-spacing: 0.04em;
+      margin-bottom: 28px; word-break: break-all;
+      text-decoration: none;
+    }
+    .submission-box .cmt-link:hover { background: rgba(201,168,76,0.15); }
+    .submission-steps { text-align: left; margin: 32px 0; }
+    .step {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(201,168,76,0.15); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: var(--gold);
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .step-text { font-size: 14px; color: #c8c4ba; line-height: 1.5; }
+    .step-text strong { color: var(--text); }
+
+    /* COMMITTEE */
+    #committee { background: var(--dark2); }
+    .committee-note {
+      background: rgba(201,168,76,0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px 24px;
+      font-size: 14px; color: #c8c4ba;
+      line-height: 1.7; margin-bottom: 36px;
+    }
+    .committee-group { margin-bottom: 36px; }
+    .committee-group:last-child { margin-bottom: 0; }
+    .committee-group-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+      color: var(--gold); font-weight: 700;
+      border-left: 3px solid var(--gold);
+      padding-left: 12px; margin-bottom: 16px;
+    }
+    .organiser-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .organiser-card {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 18px 20px;
+      display: flex; align-items: center; gap: 16px;
+      transition: border-color 0.2s;
+    }
+    .organiser-card:hover { border-color: var(--border); }
+    .organiser-card.featured { border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.05); }
+    .organiser-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .organiser-avatar.large { width: 54px; height: 54px; font-size: 16px; }
+    .organiser-info .oi-name { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .organiser-info .oi-role { font-size: 12px; color: var(--gold); margin-top: 2px; font-weight: 500; }
+    .organiser-info .oi-dept { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+
+    /* CONTACT */
+    #contact { background: var(--dark); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-card {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 32px;
+    }
+    .contact-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+    .contact-item:last-child { margin-bottom: 0; }
+    .ci-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(201,168,76,0.12);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 16px;
+    }
+    .ci-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 3px; }
+    .ci-value { font-size: 14px; color: var(--text); line-height: 1.5; }
+    .ci-value a { color: var(--gold); text-decoration: none; }
+    .ci-value a:hover { text-decoration: underline; }
+    .map-placeholder {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 32px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; min-height: 260px;
+    }
+    .map-placeholder p { color: var(--text-muted); font-size: 14px; margin-top: 12px; }
+    .map-placeholder .map-icon { font-size: 48px; opacity: 0.3; }
+
+    /* FOOTER */
+    footer {
+      background: #060810;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 5%;
+      text-align: center;
+    }
+    footer p { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      nav { justify-content: space-between; }
+      .submission-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">EE<span>·iPURSE2026</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#dates">Dates</a></li>
+    <li><a href="#themes">Themes</a></li>
+    <li><a href="#submission">Submit</a></li>
+    <li><a href="#committee">Committee</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://cmt3.research.microsoft.com/EE-iPURSE2026/" target="_blank" class="nav-cta">Submit Abstract</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-tag">Special Session · iPURSE 2026</div>
+  <h1 class="hero-title">Special Session on<br><span>Engineering Education</span></h1>
+  <p class="hero-subtitle">Held in parallel with the Peradeniya University International Research Symposium and Exposition 2026</p>
+  <p class="hero-theme">"Transformative Synergies: Integrating Knowledge Across Borders for Tomorrow"</p>
+  <div class="hero-badges">
+    <div class="badge"><strong>20 &amp; 21 August 2026</strong>Conference Days</div>
+    <div class="badge"><strong>Dept. of Animal Science</strong>Faculty of Agriculture, Peradeniya</div>
+    <div class="badge"><strong>May 20, 2026</strong>Abstract Deadline</div>
+  </div>
+  <div class="hero-btns">
+    <a href="https://cmt3.research.microsoft.com/EE-iPURSE2026/" target="_blank" class="btn-primary">Submit Your Abstract</a>
+    <a href="#about" class="btn-outline">Learn More</a>
+  </div>
+  <div class="countdown-wrap" id="countdown">
+    <div class="countdown-box"><div class="countdown-num" id="cd-days">--</div><div class="countdown-label">Days</div></div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-label">Hours</div></div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-label">Minutes</div></div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-label">Seconds</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">About the Session</div>
+    <h2 class="section-title">Engineering Education<br>at iPURSE 2026</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>The Engineering Education Unit (EEU) of the University of Peradeniya presents this dedicated forum to advance pedagogical innovation and educational research in engineering.</p>
+        <p>This session marks a historic first for the university — moving beyond purely technical research to explore how we educate the engineers of tomorrow. It is envisioned as a strategic step toward establishing a dedicated forum on Engineering Education, positioning the University of Peradeniya as the national pioneer in this domain.</p>
+        <p>High-quality papers accepted in this session will be published within the official iPURSE 2026 proceedings, ensuring full academic recognition for all authors.</p>
+        <p>All parties with an interest in engineering education are invited to participate and contribute to the discourse.</p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="ac-label">Organised by</div>
+          <div class="ac-value">Engineering Education Unit (EEU)</div>
+          <div class="ac-sub">Faculty of Engineering, University of Peradeniya</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-label">In collaboration with</div>
+          <div class="ac-value">University Research Council (URC)</div>
+          <div class="ac-sub">University of Peradeniya</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-label">Proceedings</div>
+          <div class="ac-value">Official iPURSE 2026 Proceedings</div>
+          <div class="ac-sub">Full academic recognition for accepted papers</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-label">Keynote Speaker</div>
+          <div class="ac-value">To Be Announced</div>
+          <div class="ac-sub">Renowned expert in Engineering Education</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATES -->
+<section id="dates">
+  <div class="section-inner">
+    <div class="section-tag">Important Dates</div>
+    <h2 class="section-title">Mark Your Calendar</h2>
+    <div class="section-divider"></div>
+    <div class="dates-grid">
+      <div class="date-card">
+        <div class="date-num">01</div>
+        <div class="date-info">
+          <div class="di-event">Abstract Submission Deadline</div>
+          <div class="di-date">May 20, 2026</div>
+          <div class="di-desc">Submit your abstract via Microsoft CMT</div>
+        </div>
+      </div>
+      <div class="date-card">
+        <div class="date-num">02</div>
+        <div class="date-info">
+          <div class="di-event">Notification of Acceptance</div>
+          <div class="di-date">June 15, 2026</div>
+          <div class="di-desc">Authors notified of acceptance decisions</div>
+        </div>
+      </div>
+      <div class="date-card">
+        <div class="date-num">03</div>
+        <div class="date-info">
+          <div class="di-event">Camera-Ready Paper Deadline</div>
+          <div class="di-date">June 30, 2026</div>
+          <div class="di-desc">Final revised papers due for proceedings</div>
+        </div>
+      </div>
+      <div class="date-card">
+        <div class="date-num">04</div>
+        <div class="date-info">
+          <div class="di-event">Conference Days</div>
+          <div class="di-date">Aug 20 &amp; 21, 2026</div>
+          <div class="di-desc">Faculty of Agriculture, University of Peradeniya</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section id="themes">
+  <div class="section-inner">
+    <div class="section-tag">Research Areas</div>
+    <h2 class="section-title">Session Sub-Themes</h2>
+    <div class="section-divider"></div>
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="tc-num">THEME 01</div>
+        <div class="tc-title">Digital Transformation and AI in the Engineering Classroom</div>
+        <div class="tc-desc">Exploring how artificial intelligence, digital tools, and emerging technologies are reshaping engineering pedagogy and learning environments.</div>
+      </div>
+      <div class="theme-card">
+        <div class="tc-num">THEME 02</div>
+        <div class="tc-title">Human-Centric Pedagogies and Professional Ethics</div>
+        <div class="tc-desc">Research on learner-centred approaches, inclusive education, and the integration of ethics and professional responsibility in engineering curricula.</div>
+      </div>
+      <div class="theme-card">
+        <div class="tc-num">THEME 03</div>
+        <div class="tc-title">Industry–Academia Synergies in Curriculum Development</div>
+        <div class="tc-desc">Investigating collaborative frameworks between industry and academia to design curricula that meet evolving engineering workforce demands.</div>
+      </div>
+      <div class="theme-card">
+        <div class="tc-num">THEME 04</div>
+        <div class="tc-title">Innovative Methods for Engineering Education</div>
+        <div class="tc-desc">Novel instructional strategies, assessment methods, project-based learning, and other creative approaches to engineering teaching and learning.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMISSION -->
+<section id="submission">
+  <div class="section-inner">
+    <div class="section-tag">Abstract Submission</div>
+    <h2 class="section-title">How to Submit</h2>
+    <div class="section-divider"></div>
+    <div class="submission-box">
+      <p>Submissions are managed through Microsoft CMT — the same peer-review platform used by the main iPURSE 2026 conference. The service is provided free by Microsoft.</p>
+      <a href="https://cmt3.research.microsoft.com/EE-iPURSE2026/" target="_blank" class="cmt-link">
+        cmt3.research.microsoft.com/EE-iPURSE2026
+      </a>
+      <div class="submission-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Create or log in</strong> to your Microsoft CMT account at the link above.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Select your sub-theme</strong> from the four Engineering Education tracks listed.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Upload your abstract</strong> as a PDF following the iPURSE 2026 abstract guidelines.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Submit before May 20, 2026.</strong> Accepted authors will be notified by June 15, 2026.</div>
+        </div>
+      </div>
+      <a href="https://cmt3.research.microsoft.com/EE-iPURSE2026/" target="_blank" class="btn-primary">Go to Submission Portal →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITTEE -->
+<section id="committee">
+  <div class="section-inner">
+    <div class="section-tag">Organisation</div>
+    <h2 class="section-title">Session Committee</h2>
+    <div class="section-divider"></div>
+    <div class="committee-note">
+      The Special Session on Engineering Education is organised by the Engineering Education Unit (EEU) of the Faculty of Engineering, University of Peradeniya, in collaboration with the University Research Council (URC). The EEU manages a dedicated peer-review panel comprising experts in education and engineering to ensure rigorous academic standards.
+    </div>
+
+    <!-- Advisory Panel -->
+    <div class="committee-group">
+      <div class="committee-group-label">Advisory Panel</div>
+      <div class="organiser-grid">
+        <div class="organiser-card">
+          <div class="organiser-avatar large">RR</div>
+          <div class="organiser-info">
+            <div class="oi-name">Prof. Roshan Ragel</div>
+            <div class="oi-role">Advisory Panel</div>
+            <div class="oi-dept">Professor, Dept. of Computer Engineering<br>University of Peradeniya</div>
+          </div>
+        </div>
+        <div class="organiser-card">
+          <div class="organiser-avatar large">LS</div>
+          <div class="organiser-info">
+            <div class="oi-name">Prof. Lilantha Samaranayake</div>
+            <div class="oi-role">Advisory Panel</div>
+            <div class="oi-dept">Dean, Faculty of Engineering<br>University of Peradeniya</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Session Chair -->
+    <div class="committee-group">
+      <div class="committee-group-label">Session Chair</div>
+      <div class="organiser-grid">
+        <div class="organiser-card featured">
+          <div class="organiser-avatar large">DH</div>
+          <div class="organiser-info">
+            <div class="oi-name">Dr. Damayanthi Herath</div>
+            <div class="oi-role">Session Chair</div>
+            <div class="oi-dept">Director, Engineering Education Unit<br>University of Peradeniya</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Session Co-Chairs -->
+    <div class="committee-group">
+      <div class="committee-group-label">Session Co-Chairs</div>
+      <div class="organiser-grid">
+        <div class="organiser-card">
+          <div class="organiser-avatar large">DA</div>
+          <div class="organiser-info">
+            <div class="oi-name">Mr. Darshana Atauda</div>
+            <div class="oi-role">Session Co-Chair</div>
+            <div class="oi-dept">Engineering Education Unit<br>University of Peradeniya</div>
+          </div>
+        </div>
+        <div class="organiser-card">
+          <div class="organiser-avatar large">EL</div>
+          <div class="organiser-info">
+            <div class="oi-name">Dr. Elan</div>
+            <div class="oi-role">Session Co-Chair</div>
+            <div class="oi-dept">Engineering Education Unit<br>University of Peradeniya</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-divider"></div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Address</div>
+            <div class="ci-value">Engineering Education Unit<br>Faculty of Engineering<br>University of Peradeniya<br>Peradeniya 20400, Sri Lanka</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value"><a href="mailto:direeu@eng.pdn.ac.lk">direeu@eng.pdn.ac.lk</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🌐</div>
+          <div>
+            <div class="ci-label">Main Conference Website</div>
+            <div class="ci-value"><a href="https://ipurse.pdn.ac.lk/2026/" target="_blank">ipurse.pdn.ac.lk/2026</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📅</div>
+          <div>
+            <div class="ci-label">Conference Dates</div>
+            <div class="ci-value">20th &amp; 21st August 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <div class="map-icon">🗺️</div>
+        <p>Department of Animal Science<br>Faculty of Agriculture<br>University of Peradeniya<br>Peradeniya, Sri Lanka</p>
+        <br>
+        <a href="https://maps.google.com/?q=University+of+Peradeniya+Sri+Lanka" target="_blank" class="btn-outline" style="font-size:13px; padding:10px 20px;">Open in Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Special Session on Engineering Education at iPURSE 2026 · University of Peradeniya · All Rights Reserved</p>
+  <p>Organised by the <a href="#">Engineering Education Unit (EEU)</a> · In collaboration with the <a href="https://ipurse.pdn.ac.lk/2026/" target="_blank">University Research Council</a></p>
+</footer>
+
+<script>
+  // Countdown to abstract deadline: May 20, 2026
+  function updateCountdown() {
+    var deadline = new Date('2026-05-20T23:59:59');
+    var now = new Date();
+    var diff = deadline - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      return;
+    }
+    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    var secs = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
